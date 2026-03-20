@@ -1,0 +1,36 @@
+study_name: earnings_implied_vs_realized
+
+tickers:
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMD
+  - META
+  - TSLA
+
+date_range:
+  start: "2018-01-01"
+  end: "2026-12-31"
+
+event_type: quarterly_earnings
+
+implied_move:
+  method: atm_straddle_proxy
+  dte_min: 1
+  dte_max: 10
+
+realized_move:
+  method: close_to_close
+  pre_event_close: true
+  post_event_close: true
+
+filters:
+  min_open_interest: 100
+  max_bid_ask_spread_pct: 0.15
+  exclude_missing_quotes: true
+
+outputs:
+  save_figures: true
+  save_tables: true
+  figures_path: figures/
+  output_path: output/
